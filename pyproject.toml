@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "archigen3d-core"
+version = "0.1.0"
+description = "Archigen3D Core — LoRA training, inference, and CLIP-based image search"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.111.0",
+    "uvicorn[standard]>=0.30.0",
+    "torch>=2.3.0",
+    "diffusers>=0.29.0",
+    "transformers>=4.41.0",
+    "peft>=0.11.0",
+    "accelerate>=0.30.0",
+    "Pillow>=10.0.0",
+    "open-clip-torch>=2.24.0",
+    "numpy>=1.26.0",
+    "aiosqlite>=0.20.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "black>=24.0.0",
+    "ruff>=0.4.0",
+]
+
+[project.scripts]
+archigen3d = "archigen3d.api.server:main"
+
+[tool.ruff]
+line-length = 100
+
+[tool.black]
+line-length = 100
